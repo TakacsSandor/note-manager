@@ -10,6 +10,6 @@ public record CategoryRequest(
         String name,
 
         @Size(max = 255)
-        String Description
+        String description
 ) {
 }
