@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 import com.jfagy.notemanager.dto.CategoryRequest;
 import com.jfagy.notemanager.dto.CategoryResponse;
 import com.jfagy.notemanager.entity.Category;
@@ -13,8 +14,10 @@ import com.jfagy.notemanager.exception.ConflictException;
 import com.jfagy.notemanager.exception.ResourceNotFoundException;
 import com.jfagy.notemanager.repository.CategoryRepository;
 import com.jfagy.notemanager.repository.NoteRepository;
+
 import java.util.List;
 import java.util.Optional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
