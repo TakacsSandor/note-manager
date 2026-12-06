@@ -30,8 +30,8 @@ jobs:
           java-version: '21'
           cache: maven
           server-id: github
-          server-username: GITHUB_ACTOR
-          server-password: GITHUB_TOKEN
+          server-username-env-var: GITHUB_ACTOR
+          server-password-env-var: GITHUB_TOKEN
 
       - name: Grant execute permission for Maven Wrapper
         run: chmod +x mvnw
