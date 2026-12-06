@@ -82,24 +82,24 @@ docker compose down
 
 ### Categories
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/categories` | Get all categories |
-| GET | `/api/categories/{id}` | Get a category by ID |
-| POST | `/api/categories` | Create a category |
-| PUT | `/api/categories/{id}` | Update a category |
-| DELETE | `/api/categories/{id}` | Delete a category |
+| Method | Endpoint               | Description          |
+|--------|------------------------|----------------------|
+| GET    | `/api/categories`      | Get all categories   |
+| GET    | `/api/categories/{id}` | Get a category by ID |
+| POST   | `/api/categories`      | Create a category    |
+| PUT    | `/api/categories/{id}` | Update a category    |
+| DELETE | `/api/categories/{id}` | Delete a category    |
 
 ### Notes
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/api/notes` | Get all notes |
-| GET | `/api/notes?categoryId=1` | Filter notes by category |
-| GET | `/api/notes/{id}` | Get a note by ID |
-| POST | `/api/notes` | Create a note |
-| PUT | `/api/notes/{id}` | Update a note |
-| DELETE | `/api/notes/{id}` | Delete a note |
+| Method | Endpoint                  | Description              |
+|--------|---------------------------|--------------------------|
+| GET    | `/api/notes`              | Get all notes            |
+| GET    | `/api/notes?categoryId=1` | Filter notes by category |
+| GET    | `/api/notes/{id}`         | Get a note by ID         |
+| POST   | `/api/notes`              | Create a note            |
+| PUT    | `/api/notes/{id}`         | Update a note            |
+| DELETE | `/api/notes/{id}`         | Delete a note            |
 
 ## Testing and code quality
 

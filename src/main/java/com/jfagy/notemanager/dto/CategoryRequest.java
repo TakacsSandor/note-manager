@@ -10,4 +10,7 @@ import jakarta.validation.constraints.Size;
  * @param description the optional category description
  */
 public record CategoryRequest(
-    @NotBlank @Size(max = 255) String name, @Size(max = 255) String description) {}
+    @NotBlank(message = "Name must not be blank")
+        @Size(max = 255, message = "Name must not exceed 255 characters")
+        String name,
+    @Size(max = 255, message = "Description must not exceed 255 characters") String description) {}

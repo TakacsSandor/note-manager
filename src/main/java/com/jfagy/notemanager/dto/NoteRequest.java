@@ -13,6 +13,10 @@ import jakarta.validation.constraints.Size;
  * @param categoryId the identifier of the associated category
  */
 public record NoteRequest(
-    @NotBlank @Size(max = 255) String title,
-    @NotBlank String content,
-    @NotNull @Positive Long categoryId) {}
+    @NotBlank(message = "Title must not be blank")
+        @Size(max = 255, message = "Title must not exceed 255 characters")
+        String title,
+    @NotBlank(message = "Content must not be blank") String content,
+    @NotNull(message = "Category ID must not be null")
+        @Positive(message = "Category ID must be positive")
+        Long categoryId) {}
