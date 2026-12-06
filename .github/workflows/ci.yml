@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
   push:
-    branches: [ main ]
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -12,6 +12,7 @@ concurrency:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   build:
@@ -28,6 +29,9 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
 
       - name: Grant execute permission for Maven Wrapper
         run: chmod +x mvnw
@@ -37,6 +41,12 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t note-manager:${{ github.sha }} .
+
+      - name: Publish Maven artifact to GitHub Packages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: ./mvnw -B deploy -DskipTests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload style and coverage reports
         if: always()
